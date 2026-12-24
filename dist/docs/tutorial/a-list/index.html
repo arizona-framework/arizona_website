@@ -1,0 +1,170 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Tutorial 1: A list | Arizona Framework</title><meta name="description" content="Show a to-do list, tick items off and delete them, while the server sends only what changed." /><meta name="keywords" content="erlang, otp, beam, web framework, real-time, websocket, server-side rendering" /><link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" /><link rel="icon" type="image/svg+xml" href="/favicon.svg" /><link rel="shortcut icon" href="/favicon.ico" /><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" /><meta name="apple-mobile-web-app-title" content="Arizona" /><link rel="manifest" href="/site.webmanifest" /><meta name="theme-color" content="#b8460e" /><meta property="og:type" content="website" /><meta property="og:url" content="https://arizona-framework.org/docs/tutorial/a-list/" /><meta property="og:title" content="Tutorial 1: A list | Arizona Framework" /><meta property="og:description" content="Show a to-do list, tick items off and delete them, while the server sends only what changed." /><meta property="og:image" content="https://github.com/arizona-framework/arizona_website/raw/main/priv/static/images/arizona_512x512.jpeg" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content="Tutorial 1: A list | Arizona Framework" /><meta name="twitter:description" content="Show a to-do list, tick items off and delete them, while the server sends only what changed." /><meta name="twitter:image" content="https://github.com/arizona-framework/arizona_website/raw/main/priv/static/images/arizona_512x512.jpeg" /><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400&amp;display=swap" /><link rel="stylesheet" href="/assets/app.css" /><script>try {
+    const theme = localStorage.getItem('arizona-theme');
+    if (theme) {
+        const apply = () => {
+            for (const el of document.querySelectorAll('[data-theme="system"]'))
+                el.dataset.theme = theme;
+        };
+        const observer = new MutationObserver(apply);
+        observer.observe(document, { childList: true, subtree: true });
+        document.addEventListener('DOMContentLoaded', () => {
+            apply();
+            observer.disconnect();
+        });
+    }
+} catch {}</script><script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}</script><script src="/assets/prism.js" defer></script><script type="module" src="/assets/main.js"></script></head><body><div az-local="{&quot;a&quot;:{&quot;data-theme&quot;:&quot;theme&quot;}}" az-nodiff="1Y3N34R" az-view id="page" data-theme="system" class="min-h-screen font-sans antialiased"><header az-nodiff="19JG7XR" class="sticky top-0 z-10 border-b border-line bg-canvas/85 backdrop-blur"><nav class="mx-auto max-w-5xl px-6 flex h-16 items-center justify-between gap-6"><a href="/" class="flex items-center gap-2.5"><img src="/images/arizona_256x256.jpeg" alt="" class="h-8 w-8 rounded-md" width="32" height="32" /><span class="font-semibold text-ink">Arizona</span></a><div class="flex items-center gap-6"><div class="hidden items-center gap-6 md:flex"><a href="/#example" class="text-sm text-muted transition-colors hover:text-ink">Example</a><a href="/#this-page" class="text-sm text-muted transition-colors hover:text-ink">This page</a><a href="/#features" class="text-sm text-muted transition-colors hover:text-ink">Features</a><a href="/docs/getting-started/" class="text-sm text-muted transition-colors hover:text-ink">Docs</a><a href="https://github.com/arizona-framework/arizona" class="text-sm text-muted transition-colors hover:text-ink">GitHub</a></div><div role="group" aria-label="Color theme" class="flex rounded-lg border border-line bg-sunken p-0.5 text-xs text-muted"><button type="button" class="theme-system rounded-md px-2.5 py-1 font-medium transition-colors" az-click="[[17,&quot;theme&quot;,&quot;system&quot;,true],[9,&quot;arizona:theme&quot;,{&quot;theme&quot;:&quot;system&quot;}]]">Auto</button><button type="button" class="theme-light rounded-md px-2.5 py-1 font-medium transition-colors" az-click="[[17,&quot;theme&quot;,&quot;light&quot;,true],[9,&quot;arizona:theme&quot;,{&quot;theme&quot;:&quot;light&quot;}]]">Light</button><button type="button" class="theme-dark rounded-md px-2.5 py-1 font-medium transition-colors" az-click="[[17,&quot;theme&quot;,&quot;dark&quot;,true],[9,&quot;arizona:theme&quot;,{&quot;theme&quot;:&quot;dark&quot;}]]">Dark</button></div></div></nav></header><div class="mx-auto grid max-w-5xl grid-cols-[minmax(0,1fr)] gap-10 px-6 py-12 md:grid-cols-[12rem_minmax(0,1fr)]"><nav aria-label="Docs" class="text-sm md:sticky md:top-28 md:self-start"><p class="mb-3 font-semibold text-ink">Guides</p><ul class="space-y-1 border-l border-line"><li><a href="/docs/getting-started/" class="-ml-px block border-l border-transparent py-1 pl-4 text-muted transition-colors hover:text-ink aria-[current=page]:border-accent aria-[current=page]:font-medium aria-[current=page]:text-ink">Getting started</a></li><li><a href="/docs/tutorial/a-list/" aria-current="page" class="-ml-px block border-l border-transparent py-1 pl-4 text-muted transition-colors hover:text-ink aria-[current=page]:border-accent aria-[current=page]:font-medium aria-[current=page]:text-ink">Tutorial 1: A list</a></li></ul><p class="mt-8 mb-3 font-semibold text-ink">Reference</p><a href="https://hexdocs.pm/arizona" class="block border-l border-line pl-4 text-muted hover:text-ink">Modules on HexDocs</a></nav><main><h1 class="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Tutorial 1: A list</h1><p class="mt-4 text-lg leading-relaxed text-muted">Show a to-do list, tick items off and delete them, while the server sends only what changed.</p><article class="prose mt-10"><p>Over this tutorial you build one app, a shared to-do list. This page starts it: a list you can
+tick off and delete from.</p>
+<p>It continues from <a href="/docs/getting-started/">Getting started</a>. Use the same project, with its layout
+and config.</p>
+<h2 id="show-the-items">Show the items</h2>
+<p>Create <code>src/todo_page.erl</code>:</p>
+<pre><code class="language-erlang">%% src/todo_page.erl
+-module(todo_page).
+-include_lib(&quot;arizona/include/arizona_stateful.hrl&quot;).
+-export([mount/1, render/1]).
+
+mount(_Bindings) -&gt;
+    Items = [
+        #{id =&gt; 1, text =&gt; ~&quot;Buy milk&quot;, done =&gt; false},
+        #{id =&gt; 2, text =&gt; ~&quot;Water the plants&quot;, done =&gt; true},
+        #{id =&gt; 3, text =&gt; ~&quot;Call Ana&quot;, done =&gt; false}
+    ],
+    {
+        #{
+            id =&gt; ~&quot;todo&quot;,
+            title =&gt; ~&quot;To-do&quot;,
+            items =&gt; arizona_stream:new(fun(#{id := Id}) -&gt; Id end, Items)
+        },
+        #{}
+    }.
+
+render(Bindings) -&gt;
+    ?html(
+        {main, [{id, ?get(id)}], [
+            {h1, [], [?get(title)]},
+            {ul, [], [?each(fun item/2, ?get(items))]}
+        ]}
+    ).
+
+item(Item, Key) -&gt;
+    {li, [{az_key, Key}], [arizona_template:get(text, Item)]}.
+</code></pre>
+<p><code>items</code> is a <strong>stream</strong>: a list whose items each have a key. The function passed to
+<code>arizona_stream:new/2</code> says what the key is, here the item's <code>id</code>.</p>
+<p><code>?each</code> renders <code>item/2</code> once per item. The <code>az_key</code> attribute puts the key on the element, so
+Arizona can later change or remove that one <code>li</code> and leave the others alone.</p>
+<p>Now route it. In <code>config/sys.config</code>, point <code>/</code> at the new page:</p>
+<pre><code class="language-erlang">{live, ~&quot;/&quot;, todo_page, #{layouts =&gt; [{my_layout, render}]}},
+</code></pre>
+<p>Restart <code>rebar3 shell</code> and open <a href="http://localhost:8080">http://localhost:8080</a>. You should see the three items.</p>
+<h2 id="tick-an-item">Tick an item</h2>
+<p>Give each item a checkbox that sends an event, and strike through the text of a finished one.
+Replace <code>item/2</code>:</p>
+<pre><code class="language-erlang">item(Item, Key) -&gt;
+    {li, [{az_key, Key}], [
+        {label, [], [
+            {input, [
+                {type, ~&quot;checkbox&quot;},
+                {checked, arizona_template:get(done, Item)},
+                {az_change, arizona_js:push_event(~&quot;toggle&quot;, #{~&quot;id&quot; =&gt; Key})}
+            ]},
+            {span, [{style, style(arizona_template:get(done, Item))}], [
+                arizona_template:get(text, Item)
+            ]}
+        ]}
+    ]}.
+
+style(true) -&gt; ~&quot;text-decoration: line-through&quot;;
+style(false) -&gt; ~&quot;&quot;.
+</code></pre>
+<p>The second argument of <code>push_event</code> is sent along with the event, so the server knows which item
+was ticked. Handle it: add <code>handle_event/3</code> to the exports, and this function:</p>
+<pre><code class="language-erlang">handle_event(~&quot;toggle&quot;, #{~&quot;id&quot; := Id}, #{items := Items} = Bindings) -&gt;
+    #{done := Done} = Item = arizona_stream:get(Items, Id),
+    {Bindings#{items =&gt; arizona_stream:update(Items, Id, Item#{done =&gt; not Done})}, #{}, []}.
+</code></pre>
+<p><code>arizona_stream:get/2</code> finds the item and <code>arizona_stream:update/3</code> replaces it. You never say
+what to change on the page: Arizona compares the item with what it rendered before, and sends the
+<code>checked</code> and <code>style</code> of that one <code>li</code>.</p>
+<h2 id="delete-an-item">Delete an item</h2>
+<p>Add a button after the <code>label</code> in <code>item/2</code>:</p>
+<pre><code class="language-erlang">{button, [{az_click, arizona_js:push_event(~&quot;delete&quot;, #{~&quot;id&quot; =&gt; Key})}], [~&quot;Delete&quot;]}
+</code></pre>
+<p>and a clause to <code>handle_event/3</code>:</p>
+<pre><code class="language-erlang">handle_event(~&quot;delete&quot;, #{~&quot;id&quot; := Id}, #{items := Items} = Bindings) -&gt;
+    {Bindings#{items =&gt; arizona_stream:delete(Items, Id)}, #{}, []}.
+</code></pre>
+<h2 id="count-what-is-left">Count what is left</h2>
+<p>Show how many items are still open, above the list in <code>render/1</code>:</p>
+<pre><code class="language-erlang">{p, [], [open_count(?get(items)), ~&quot; left&quot;]},
+</code></pre>
+<p>with a plain function that counts them:</p>
+<pre><code class="language-erlang">open_count(Items) -&gt;
+    length([I || #{done := false} = I &lt;- arizona_stream:to_list(Items)]).
+</code></pre>
+<p>You store no count and update none. <code>?get(items)</code> inside the <code>p</code> is enough: whenever <code>items</code>
+changes, Arizona works that text out again, and sends it only if it is different.</p>
+<h2 id="the-whole-module">The whole module</h2>
+<pre><code class="language-erlang">%% src/todo_page.erl
+-module(todo_page).
+-include_lib(&quot;arizona/include/arizona_stateful.hrl&quot;).
+-export([mount/1, render/1, handle_event/3]).
+
+mount(_Bindings) -&gt;
+    Items = [
+        #{id =&gt; 1, text =&gt; ~&quot;Buy milk&quot;, done =&gt; false},
+        #{id =&gt; 2, text =&gt; ~&quot;Water the plants&quot;, done =&gt; true},
+        #{id =&gt; 3, text =&gt; ~&quot;Call Ana&quot;, done =&gt; false}
+    ],
+    {
+        #{
+            id =&gt; ~&quot;todo&quot;,
+            title =&gt; ~&quot;To-do&quot;,
+            items =&gt; arizona_stream:new(fun(#{id := Id}) -&gt; Id end, Items)
+        },
+        #{}
+    }.
+
+render(Bindings) -&gt;
+    ?html(
+        {main, [{id, ?get(id)}], [
+            {h1, [], [?get(title)]},
+            {p, [], [open_count(?get(items)), ~&quot; left&quot;]},
+            {ul, [], [?each(fun item/2, ?get(items))]}
+        ]}
+    ).
+
+item(Item, Key) -&gt;
+    {li, [{az_key, Key}], [
+        {label, [], [
+            {input, [
+                {type, ~&quot;checkbox&quot;},
+                {checked, arizona_template:get(done, Item)},
+                {az_change, arizona_js:push_event(~&quot;toggle&quot;, #{~&quot;id&quot; =&gt; Key})}
+            ]},
+            {span, [{style, style(arizona_template:get(done, Item))}], [
+                arizona_template:get(text, Item)
+            ]}
+        ]},
+        {button, [{az_click, arizona_js:push_event(~&quot;delete&quot;, #{~&quot;id&quot; =&gt; Key})}], [~&quot;Delete&quot;]}
+    ]}.
+
+style(true) -&gt; ~&quot;text-decoration: line-through&quot;;
+style(false) -&gt; ~&quot;&quot;.
+
+open_count(Items) -&gt;
+    length([I || #{done := false} = I &lt;- arizona_stream:to_list(Items)]).
+
+handle_event(~&quot;toggle&quot;, #{~&quot;id&quot; := Id}, #{items := Items} = Bindings) -&gt;
+    #{done := Done} = Item = arizona_stream:get(Items, Id),
+    {Bindings#{items =&gt; arizona_stream:update(Items, Id, Item#{done =&gt; not Done})}, #{}, []};
+handle_event(~&quot;delete&quot;, #{~&quot;id&quot; := Id}, #{items := Items} = Bindings) -&gt;
+    {Bindings#{items =&gt; arizona_stream:delete(Items, Id)}, #{}, []}.
+</code></pre>
+<h2 id="what-you-have">What you have</h2>
+<p>A list where each change sends only the difference. To see it, open the <strong>Network</strong> tab of your
+browser's developer tools, pick the <code>ws</code> request, and tick an item: the message holds one item's
+change and the new count, not the list.</p>
+<p>Two things are missing. You cannot add an item, and reloading the page brings the first three back,
+because the list lives in the page's own process. The next page adds a form, and a later one gives
+the list a home that every visitor shares.</p></article></main></div><footer az-nodiff="OJLK81" class="border-t border-line"><div class="mx-auto max-w-5xl px-6 flex flex-col gap-4 py-10 text-sm text-muted sm:flex-row sm:items-center sm:justify-between"><p>Arizona Framework. Built with Arizona.</p><div class="flex gap-6"><a href="https://github.com/arizona-framework/arizona" class="text-sm text-muted transition-colors hover:text-ink">GitHub</a><a href="/docs/getting-started/" class="text-sm text-muted transition-colors hover:text-ink">Documentation</a><a href="https://erlangforums.com" class="text-sm text-muted transition-colors hover:text-ink">Erlang Forums</a></div></div></footer></div><script type="application/json" id="arizona-attrs">["az-click"]</script></body></html>
