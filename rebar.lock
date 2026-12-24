@@ -1,8 +1,16 @@
 {"1.2.0",
-[{<<"arizona">>,{pkg,<<"arizona">>,<<"0.4.0">>},0}]}.
+[{<<"arizona">>,
+  {git,"https://github.com/arizona-framework/arizona.git",
+       {ref,"503633c6a91e3fe3ea10782875387cd911fd14d1"}},
+  0},
+ {<<"arizona_markdown">>,
+  {git,"https://github.com/arizona-framework/arizona_markdown.git",
+       {ref,"93ede8444e68af7dfffea2df676f976a5c0b132b"}},
+  0},
+ {<<"markdownz">>,{pkg,<<"markdownz">>,<<"1.1.0">>},1}]}.
 [
 {pkg_hash,[
- {<<"arizona">>, <<"2700535AE2DC3F075665F4C0D3DE39D53F87CFFC412D6E17CD1616988E6E545F">>}]},
+ {<<"markdownz">>, <<"40AA68FA0AF198FDBF658F6D8B9A011F5CCEFA6FBCB2DA2C526FA4AD3F8A4F5F">>}]},
 {pkg_hash_ext,[
- {<<"arizona">>, <<"773EF39F9F9F9155F5292AD97EB26371726F67CF82BA6E098077301CBAF6D59F">>}]}
+ {<<"markdownz">>, <<"D1F6EE189D4361378C97D9ADF392297282F5A81DA00F1ECFB98CBFACD1A0608F">>}]}
 ].

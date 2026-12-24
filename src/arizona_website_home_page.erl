@@ -11,9 +11,7 @@ parse transform inlines.
 -export([mount/1]).
 -export([render/1]).
 
--define(GITHUB, ~"https://github.com/arizona-framework/arizona").
--define(DOCS, ~"https://hexdocs.pm/arizona").
--define(QUICK_START, ~"https://github.com/arizona-framework/arizona#quick-start").
+-define(DOCS, ~"/docs/getting-started/").
 -define(CONTAINER, ~"mx-auto max-w-5xl px-6").
 -define(EYEBROW, ~"mb-3 text-xs font-semibold uppercase tracking-wider text-accent").
 -define(H2, ~"text-3xl font-semibold tracking-tight text-ink sm:text-4xl").
@@ -23,7 +21,6 @@ parse transform inlines.
 ).
 -define(PRIMARY, [?BUTTON, ~" bg-accent text-accent-ink hover:opacity-90"]).
 -define(SECONDARY, [?BUTTON, ~" border border-line bg-surface text-ink hover:bg-sunken"]).
--define(NAV_LINK, ~"text-sm text-muted transition-colors hover:text-ink").
 
 -spec mount(az:bindings()) -> az:mount_ret().
 mount(_Bindings) ->
@@ -43,7 +40,7 @@ render(Bindings) ->
                 {class, ~"min-h-screen font-sans antialiased"}
             ],
             [
-                header(),
+                ?stateless(arizona_website_chrome, header, #{}),
                 {main, [], [
                     hero(),
                     example(?get(counter)),
@@ -51,7 +48,7 @@ render(Bindings) ->
                     features(),
                     adapters()
                 ]},
-                footer(),
+                ?stateless(arizona_website_chrome, footer, #{}),
                 quick_start()
             ]}
     ).
@@ -59,59 +56,6 @@ render(Bindings) ->
 %% --------------------------------------------------------------------
 %% Sections
 %% --------------------------------------------------------------------
-
-header() ->
-    {header, [{class, ~"sticky top-0 z-10 border-b border-line bg-canvas/85 backdrop-blur"}], [
-        {nav, [{class, [?CONTAINER, ~" flex h-16 items-center justify-between gap-6"]}], [
-            {a, [{href, ~"/"}, {class, ~"flex items-center gap-2.5"}], [
-                {img, [
-                    {src, ~"images/arizona_256x256.jpeg"},
-                    {alt, <<>>},
-                    {class, ~"h-8 w-8 rounded-md"},
-                    {width, ~"32"},
-                    {height, ~"32"}
-                ]},
-                {span, [{class, ~"font-semibold text-ink"}], [~"Arizona"]}
-            ]},
-            {'div', [{class, ~"flex items-center gap-6"}], [
-                {'div', [{class, ~"hidden items-center gap-6 md:flex"}], [
-                    {a, [{href, ~"#example"}, {class, ?NAV_LINK}], [~"Example"]},
-                    {a, [{href, ~"#this-page"}, {class, ?NAV_LINK}], [~"This page"]},
-                    {a, [{href, ~"#features"}, {class, ?NAV_LINK}], [~"Features"]},
-                    {a, [{href, ?DOCS}, {class, ?NAV_LINK}], [~"Docs"]},
-                    {a, [{href, ?GITHUB}, {class, ?NAV_LINK}], [~"GitHub"]}
-                ]},
-                theme_switch()
-            ]}
-        ]}
-    ]}.
-
-theme_switch() ->
-    {'div',
-        [
-            {role, ~"group"},
-            {'aria-label', ~"Color theme"},
-            {class, ~"flex rounded-lg border border-line bg-sunken p-0.5 text-xs text-muted"}
-        ],
-        [
-            theme_button(~"system", ~"Auto"),
-            theme_button(~"light", ~"Light"),
-            theme_button(~"dark", ~"Dark")
-        ]}.
-
-theme_button(Theme, Label) ->
-    {button,
-        [
-            {type, ~"button"},
-            {class, [~"theme-", Theme, ~" rounded-md px-2.5 py-1 font-medium transition-colors"]},
-            %% The page and the guide each hold a `theme` slot, so the
-            %% switch sets it in every view; the page script remembers it.
-            {az_click, [
-                arizona_js:set_all(~"theme", Theme),
-                arizona_js:dispatch_event(~"arizona:theme", #{theme => Theme})
-            ]}
-        ],
-        [Label]}.
 
 hero() ->
     {section, [{class, [?CONTAINER, ~" pt-20 pb-16 sm:pt-28"]}], [
@@ -199,43 +143,48 @@ showcase() ->
                 ~" and served as plain files. Its controls are the same event attributes a live ",
                 ~"page uses; Arizona's static client runs them in the browser, with no WebSocket."
             ]},
-            {'div', [{class, ~"mt-10 grid gap-8 lg:grid-cols-[1fr_20rem]"}], [
-                {ul,
-                    [
-                        {class,
-                            ~"self-start divide-y divide-line rounded-xl border border-line bg-surface"}
-                    ],
-                    [
-                        ?each(
-                            fun(#{what := What, code := Code}) ->
-                                {li, [{class, ~"px-5 py-4"}], [
-                                    {p, [{class, ~"text-sm font-medium text-ink"}], [What]},
-                                    {code,
-                                        [
-                                            {class,
-                                                ~"mt-1 block font-mono text-[0.8125rem] text-teal"}
-                                        ],
-                                        [Code]}
-                                ]}
-                            end,
-                            showcase_list()
-                        )
-                    ]},
-                {'div', [], [
-                    ?stateful(arizona_website_guide, #{id => ~"guide"}),
-                    {button,
+            {'div',
+                [
+                    {class,
+                        ~"mt-10 grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]"}
+                ],
+                [
+                    {ul,
                         [
-                            {type, ~"button"},
-                            %% Hidden by the page script where the browser has
-                            %% no Document Picture-in-Picture.
-                            {az_hook, ~"NeedsPip"},
-                            {class, [?SECONDARY, ~" mt-3 w-full justify-center"]},
-                            {az_click,
-                                arizona_js:request_pip(~"guide", #{width => 360, height => 440})}
+                            {class,
+                                ~"self-start divide-y divide-line rounded-xl border border-line bg-surface"}
                         ],
-                        [~"Pop out the guide"]}
+                        [
+                            ?each(
+                                fun(#{what := What, code := Code}) ->
+                                    {li, [{class, ~"px-5 py-4"}], [
+                                        {p, [{class, ~"text-sm font-medium text-ink"}], [What]},
+                                        {code,
+                                            [
+                                                {class,
+                                                    ~"mt-1 block font-mono text-[0.8125rem] break-words text-teal"}
+                                            ],
+                                            [Code]}
+                                    ]}
+                                end,
+                                showcase_list()
+                            )
+                        ]},
+                    {'div', [], [
+                        ?stateful(arizona_website_guide, #{id => ~"guide"}),
+                        {button,
+                            [
+                                {type, ~"button"},
+                                %% Hidden by the page script where the browser has
+                                %% no Document Picture-in-Picture.
+                                {az_hook, ~"NeedsPip"},
+                                {class, [?SECONDARY, ~" mt-3 w-full justify-center"]},
+                                {az_click,
+                                    arizona_js:request_pip(~"guide", #{width => 360, height => 440})}
+                            ],
+                            [~"Pop out the guide"]}
+                    ]}
                 ]}
-            ]}
         ]}
     ]}.
 
@@ -287,27 +236,6 @@ adapters() ->
         ]}
     ]}.
 
-footer() ->
-    {footer, [{class, ~"border-t border-line"}], [
-        {'div',
-            [
-                {class, [
-                    ?CONTAINER,
-                    ~" flex flex-col gap-4 py-10 text-sm text-muted sm:flex-row sm:items-center sm:justify-between"
-                ]}
-            ],
-            [
-                {p, [], [~"Arizona Framework. Built with Arizona."]},
-                {'div', [{class, ~"flex gap-6"}], [
-                    {a, [{href, ?GITHUB}, {class, ?NAV_LINK}], [~"GitHub"]},
-                    {a, [{href, ?DOCS}, {class, ?NAV_LINK}], [~"Documentation"]},
-                    {a, [{href, ~"https://erlangforums.com"}, {class, ?NAV_LINK}], [
-                        ~"Erlang Forums"
-                    ]}
-                ]}
-            ]}
-    ]}.
-
 quick_start() ->
     {dialog,
         [
@@ -342,8 +270,8 @@ quick_start() ->
                 ])
             ]},
             {'div', [{class, ~"border-t border-line px-6 py-4 text-sm"}], [
-                {a, [{href, ?QUICK_START}, {class, ~"font-medium text-accent hover:underline"}], [
-                    ~"The full quick start, with the layout and the counter"
+                {a, [{href, ?DOCS}, {class, ~"font-medium text-accent hover:underline"}], [
+                    ~"The full guide, with the layout and the counter"
                 ]}
             ]}
         ]}.

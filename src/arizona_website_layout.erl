@@ -19,8 +19,8 @@ render(Bindings) ->
             {head, [], [
                 {meta, [{charset, ~"UTF-8"}]},
                 {meta, [{name, ~"viewport"}, {content, ~"width=device-width, initial-scale=1.0"}]},
-                {title, [], [~"Arizona Framework"]},
-                {meta, [{name, ~"description"}, {content, ?DESCRIPTION}]},
+                {title, [], [title(Bindings)]},
+                {meta, [{name, ~"description"}, {content, ?get(description, ?DESCRIPTION)}]},
                 {meta, [
                     {name, ~"keywords"},
                     {content,
@@ -29,25 +29,30 @@ render(Bindings) ->
                 {link, [
                     {rel, ~"icon"},
                     {type, ~"image/png"},
-                    {href, ~"favicon-96x96.png"},
+                    {href, ~"/favicon-96x96.png"},
                     {sizes, ~"96x96"}
                 ]},
-                {link, [{rel, ~"icon"}, {type, ~"image/svg+xml"}, {href, ~"favicon.svg"}]},
-                {link, [{rel, ~"shortcut icon"}, {href, ~"favicon.ico"}]},
+                {link, [{rel, ~"icon"}, {type, ~"image/svg+xml"}, {href, ~"/favicon.svg"}]},
+                {link, [{rel, ~"shortcut icon"}, {href, ~"/favicon.ico"}]},
                 {link, [
-                    {rel, ~"apple-touch-icon"}, {sizes, ~"180x180"}, {href, ~"apple-touch-icon.png"}
+                    {rel, ~"apple-touch-icon"},
+                    {sizes, ~"180x180"},
+                    {href, ~"/apple-touch-icon.png"}
                 ]},
                 {meta, [{name, ~"apple-mobile-web-app-title"}, {content, ~"Arizona"}]},
-                {link, [{rel, ~"manifest"}, {href, ~"site.webmanifest"}]},
+                {link, [{rel, ~"manifest"}, {href, ~"/site.webmanifest"}]},
                 {meta, [{name, ~"theme-color"}, {content, ~"#b8460e"}]},
                 {meta, [{property, ~"og:type"}, {content, ~"website"}]},
-                {meta, [{property, ~"og:url"}, {content, ~"https://arizona-framework.org/"}]},
-                {meta, [{property, ~"og:title"}, {content, ~"Arizona Framework"}]},
-                {meta, [{property, ~"og:description"}, {content, ?DESCRIPTION}]},
+                {meta, [
+                    {property, ~"og:url"},
+                    {content, [~"https://arizona-framework.org", ?get(path, ~"/")]}
+                ]},
+                {meta, [{property, ~"og:title"}, {content, title(Bindings)}]},
+                {meta, [{property, ~"og:description"}, {content, ?get(description, ?DESCRIPTION)}]},
                 {meta, [{property, ~"og:image"}, {content, ?IMAGE}]},
                 {meta, [{name, ~"twitter:card"}, {content, ~"summary_large_image"}]},
-                {meta, [{name, ~"twitter:title"}, {content, ~"Arizona Framework"}]},
-                {meta, [{name, ~"twitter:description"}, {content, ?DESCRIPTION}]},
+                {meta, [{name, ~"twitter:title"}, {content, title(Bindings)}]},
+                {meta, [{name, ~"twitter:description"}, {content, ?get(description, ?DESCRIPTION)}]},
                 {meta, [{name, ~"twitter:image"}, {content, ?IMAGE}]},
                 {link, [{rel, ~"preconnect"}, {href, ~"https://fonts.googleapis.com"}]},
                 {link, [{rel, ~"preconnect"}, {href, ~"https://fonts.gstatic.com"}, crossorigin]},
@@ -56,12 +61,43 @@ render(Bindings) ->
                     {href,
                         ~"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap"}
                 ]},
-                {link, [{rel, ~"stylesheet"}, {href, ~"assets/app.css"}]},
-                {script, [{src, ~"assets/prism.js"}, defer], []},
+                {link, [{rel, ~"stylesheet"}, {href, ~"/assets/app.css"}]},
+                %% The saved theme, on each view as the parser adds it: the page script
+                %% runs after the first paint, which would show the other theme.
+                {script, [], [
+                    ~"""
+                    try {
+                        const theme = localStorage.getItem('arizona-theme');
+                        if (theme) {
+                            const apply = () => {
+                                for (const el of document.querySelectorAll('[data-theme="system"]'))
+                                    el.dataset.theme = theme;
+                            };
+                            const observer = new MutationObserver(apply);
+                            observer.observe(document, { childList: true, subtree: true });
+                            document.addEventListener('DOMContentLoaded', () => {
+                                apply();
+                                observer.disconnect();
+                            });
+                        }
+                    } catch {}
+                    """
+                ]},
+                %% Fetches a page of the site when its link is about to be clicked.
+                {script, [{type, ~"speculationrules"}], [
+                    ~"""
+                    {"prefetch": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}
+                    """
+                ]},
+                {script, [{src, ~"/assets/prism.js"}, defer], []},
                 %% Arizona's static client: runs the page's event attributes
                 %% in the browser, with no server.
-                {script, [{type, ~"module"}, {src, ~"assets/main.js"}], []}
+                {script, [{type, ~"module"}, {src, ~"/assets/main.js"}], []}
             ]},
             {body, [], [?inner_content]}
         ]}
     ]).
+
+%% A page with a title of its own names it before the site's.
+title(#{title := Title}) -> <<Title/binary, " | Arizona Framework">>;
+title(_Bindings) -> ~"Arizona Framework".
