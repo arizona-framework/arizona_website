@@ -10,13 +10,15 @@ One page of the docs, from a markdown file under `priv/pages/docs`
 -export([render/1]).
 
 -spec mount(az:bindings()) -> az:mount_ret().
-mount(#{title := Title, description := Description, html := Html, path := Path, pages := Pages}) ->
+mount(#{
+    title := Title, description := Description, content := Content, path := Path, pages := Pages
+}) ->
     {
         #{
             id => ~"page",
             title => Title,
             description => Description,
-            html => Html,
+            content => Content,
             path => Path,
             pages => lists:sort(fun(#{order := A}, #{order := B}) -> A =< B end, Pages)
         },
@@ -53,7 +55,7 @@ render(Bindings) ->
                             {p, [{class, ~"mt-4 text-lg leading-relaxed text-muted"}], [
                                 ?get(description)
                             ]},
-                            {article, [{class, ~"prose mt-10"}], [?raw(?get(html))]}
+                            {article, [{class, ~"prose mt-10"}], [?get(content)]}
                         ]}
                     ]},
                 ?stateless(arizona_website_chrome, footer, #{})
