@@ -62,6 +62,33 @@ render(Bindings) ->
                         ~"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap"}
                 ]},
                 {link, [{rel, ~"stylesheet"}, {href, ~"/assets/app.css"}]},
+                %% The saved theme, on each view as the parser adds it: the page script
+                %% runs after the first paint, which would show the other theme.
+                {script, [], [
+                    ~"""
+                    try {
+                        const theme = localStorage.getItem('arizona-theme');
+                        if (theme) {
+                            const apply = () => {
+                                for (const el of document.querySelectorAll('[data-theme="system"]'))
+                                    el.dataset.theme = theme;
+                            };
+                            const observer = new MutationObserver(apply);
+                            observer.observe(document, { childList: true, subtree: true });
+                            document.addEventListener('DOMContentLoaded', () => {
+                                apply();
+                                observer.disconnect();
+                            });
+                        }
+                    } catch {}
+                    """
+                ]},
+                %% Fetches a page of the site when its link is about to be clicked.
+                {script, [{type, ~"speculationrules"}], [
+                    ~"""
+                    {"prefetch": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}
+                    """
+                ]},
                 {script, [{src, ~"/assets/prism.js"}, defer], []},
                 %% Arizona's static client: runs the page's event attributes
                 %% in the browser, with no server.

@@ -76,6 +76,21 @@ body {
   }
 }
 
+/* Going to another page of the site fades its content; the header stays put. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+#page > header {
+  view-transition-name: site-header;
+}
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.15s;
+}
+
 /* The switch marks the active choice from the `data-theme` its buttons set. */
 [data-theme="system"] .theme-system,
 [data-theme="light"] .theme-light,
