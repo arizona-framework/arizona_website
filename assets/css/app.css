@@ -76,19 +76,18 @@ body {
   }
 }
 
-/* Going to another page of the site fades its content; the header stays put. */
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
-}
-#page > header {
-  view-transition-name: site-header;
+/* Going to another page of the site: the browser keeps showing this one until the next
+   is ready, then switches at once. A cross-fade would draw the two over each other. */
+@view-transition {
+  navigation: auto;
 }
 ::view-transition-group(*),
 ::view-transition-old(*),
 ::view-transition-new(*) {
-  animation-duration: 0.15s;
+  animation: none;
+}
+::view-transition-old(*) {
+  display: none;
 }
 
 /* The switch marks the active choice from the `data-theme` its buttons set. */
