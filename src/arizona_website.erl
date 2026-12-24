@@ -50,7 +50,7 @@ sitemap(Written) ->
 
 url_path(File) ->
     [?OUT | Segments] = filename:split(filename:dirname(File)),
-    [[Segment, $/] || Segment <- Segments].
+    [[uri_string:quote(Segment), $/] || Segment <- Segments].
 
 clean(Dir) ->
     case file:del_dir_r(Dir) of
