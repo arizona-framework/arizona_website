@@ -143,43 +143,48 @@ showcase() ->
                 ~" and served as plain files. Its controls are the same event attributes a live ",
                 ~"page uses; Arizona's static client runs them in the browser, with no WebSocket."
             ]},
-            {'div', [{class, ~"mt-10 grid gap-8 lg:grid-cols-[1fr_20rem]"}], [
-                {ul,
-                    [
-                        {class,
-                            ~"self-start divide-y divide-line rounded-xl border border-line bg-surface"}
-                    ],
-                    [
-                        ?each(
-                            fun(#{what := What, code := Code}) ->
-                                {li, [{class, ~"px-5 py-4"}], [
-                                    {p, [{class, ~"text-sm font-medium text-ink"}], [What]},
-                                    {code,
-                                        [
-                                            {class,
-                                                ~"mt-1 block font-mono text-[0.8125rem] text-teal"}
-                                        ],
-                                        [Code]}
-                                ]}
-                            end,
-                            showcase_list()
-                        )
-                    ]},
-                {'div', [], [
-                    ?stateful(arizona_website_guide, #{id => ~"guide"}),
-                    {button,
+            {'div',
+                [
+                    {class,
+                        ~"mt-10 grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]"}
+                ],
+                [
+                    {ul,
                         [
-                            {type, ~"button"},
-                            %% Hidden by the page script where the browser has
-                            %% no Document Picture-in-Picture.
-                            {az_hook, ~"NeedsPip"},
-                            {class, [?SECONDARY, ~" mt-3 w-full justify-center"]},
-                            {az_click,
-                                arizona_js:request_pip(~"guide", #{width => 360, height => 440})}
+                            {class,
+                                ~"self-start divide-y divide-line rounded-xl border border-line bg-surface"}
                         ],
-                        [~"Pop out the guide"]}
+                        [
+                            ?each(
+                                fun(#{what := What, code := Code}) ->
+                                    {li, [{class, ~"px-5 py-4"}], [
+                                        {p, [{class, ~"text-sm font-medium text-ink"}], [What]},
+                                        {code,
+                                            [
+                                                {class,
+                                                    ~"mt-1 block font-mono text-[0.8125rem] break-words text-teal"}
+                                            ],
+                                            [Code]}
+                                    ]}
+                                end,
+                                showcase_list()
+                            )
+                        ]},
+                    {'div', [], [
+                        ?stateful(arizona_website_guide, #{id => ~"guide"}),
+                        {button,
+                            [
+                                {type, ~"button"},
+                                %% Hidden by the page script where the browser has
+                                %% no Document Picture-in-Picture.
+                                {az_hook, ~"NeedsPip"},
+                                {class, [?SECONDARY, ~" mt-3 w-full justify-center"]},
+                                {az_click,
+                                    arizona_js:request_pip(~"guide", #{width => 360, height => 440})}
+                            ],
+                            [~"Pop out the guide"]}
+                    ]}
                 ]}
-            ]}
         ]}
     ]}.
 
