@@ -1,28 +1,56 @@
 -module(arizona_website).
 -moduledoc """
-Builds the site into `dist/`: the home page through `arizona_static`, the files
-under `priv/static` copied beside it, and Arizona's static client from the
-`arizona` dependency. Run with `make dist`.
+Builds the site into `dist/`: the home page and a page per markdown file under
+`priv/pages` through `arizona_static`, their sitemap, the files under
+`priv/static` copied beside them, and Arizona's static client from the `arizona`
+dependency. Run with `make dist`.
 """.
 
 -export([build/0]).
 
--define(OUT, "dist").
+-define(OUT, ~"dist").
 
 -spec build() -> ok.
 build() ->
     ok = clean(?OUT),
-    {[_Index], []} = arizona_static:generate(
+    {Written, []} = arizona_static:generate(
         ?OUT,
-        [{arizona_website_home_page, ~"index.html"}],
+        [
+            {arizona_website_home_page, ~"index.html"},
+            {arizona_website_docs_page, #{
+                dir => {priv_dir, arizona_website, ~"pages"},
+                match => ~"**/*.md",
+                load => {arizona_markdown, load}
+            }}
+        ],
         #{layouts => [{arizona_website_layout, render}]}
     ),
+    ok = file:write_file(filename:join(?OUT, ~"sitemap.xml"), sitemap(Written)),
     Static = filename:join(code:priv_dir(arizona_website), "static"),
     ok = copy_tree(Static, ?OUT),
     %% Arizona's static client, which the page script starts.
     Client = filename:join(code:priv_dir(arizona), "static/assets/js/arizona-static.min.js"),
     {ok, _Bytes} = file:copy(Client, filename:join(?OUT, "assets/arizona-static.min.js")),
     ok.
+
+%% Every page is the `index.html` of the directory its URL names.
+sitemap(Written) ->
+    [
+        ~"""
+        <?xml version="1.0" encoding="UTF-8"?>
+        <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+        """,
+        [
+            [~"  <url><loc>https://arizona-framework.org/", url_path(File), ~"</loc></url>\n"]
+         || File <- Written
+        ],
+        ~"</urlset>\n"
+    ].
+
+url_path(File) ->
+    [?OUT | Segments] = filename:split(filename:dirname(File)),
+    [[Segment, $/] || Segment <- Segments].
 
 clean(Dir) ->
     case file:del_dir_r(Dir) of

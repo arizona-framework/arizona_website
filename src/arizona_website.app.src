@@ -4,7 +4,8 @@
     {applications, [
         kernel,
         stdlib,
-        arizona
+        arizona,
+        arizona_markdown
     ]},
     {licenses, ["Apache-2.0"]},
     {links, [{"GitHub", "https://github.com/arizona-framework/arizona_website"}]}
