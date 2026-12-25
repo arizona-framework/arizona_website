@@ -36,6 +36,7 @@ render(Bindings) ->
                 %% Rendered once, at build time: no diff markers in the output.
                 'az-nodiff',
                 {id, ?get(id)},
+                {az_hook, ~"Page"},
                 {'data-theme', ?local(~"theme", ~"system")},
                 {class, ~"min-h-screen font-sans antialiased"}
             ],
@@ -78,7 +79,9 @@ hero() ->
                     {az_click, arizona_js:show_modal(~"#quick-start")}
                 ],
                 [~"Get started"]},
-            {a, [{href, ?DOCS}, {class, ?SECONDARY}], [~"Read the docs"]}
+            {a, [{href, ?DOCS}, az_navigate, az_transition, {class, ?SECONDARY}], [
+                ~"Read the docs"
+            ]}
         ]},
         {p, [{class, ~"mt-6 text-sm text-muted"}], [
             ~"Arizona is in 0.x: the core is tested and in use, but the API can still change ",
@@ -270,9 +273,16 @@ quick_start() ->
                 ])
             ]},
             {'div', [{class, ~"border-t border-line px-6 py-4 text-sm"}], [
-                {a, [{href, ?DOCS}, {class, ~"font-medium text-accent hover:underline"}], [
-                    ~"The full guide, with the layout and the counter"
-                ]}
+                {a,
+                    [
+                        {href, ?DOCS},
+                        az_navigate,
+                        az_transition,
+                        {class, ~"font-medium text-accent hover:underline"}
+                    ],
+                    [
+                        ~"The full guide, with the layout and the counter"
+                    ]}
             ]}
         ]}.
 

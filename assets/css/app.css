@@ -76,10 +76,14 @@ body {
   }
 }
 
-/* Going to another page of the site: the browser keeps showing this one until the next
-   is ready, then switches at once. A cross-fade would draw the two over each other. */
+/* Going to another page of the site: what surrounds the content switches at once, and
+   the new content fades in over it. The old content is not faded out: the two would be
+   drawn over each other. */
 @view-transition {
   navigation: auto;
+}
+#page main {
+  view-transition-name: content;
 }
 ::view-transition-group(*),
 ::view-transition-old(*),
@@ -88,6 +92,17 @@ body {
 }
 ::view-transition-old(*) {
   display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-new(content) {
+    animation: content-in 0.18s ease-out;
+  }
+}
+@keyframes content-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.375rem);
+  }
 }
 
 /* The switch marks the active choice from the `data-theme` its buttons set. */

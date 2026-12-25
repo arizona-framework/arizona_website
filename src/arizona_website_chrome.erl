@@ -19,22 +19,63 @@ header(_Bindings) ->
             ],
             [
                 {nav, [{class, [?CONTAINER, ~" flex h-16 items-center justify-between gap-6"]}], [
-                    {a, [{href, ~"/"}, {class, ~"flex items-center gap-2.5"}], [
-                        {img, [
-                            {src, ~"/images/arizona_256x256.jpeg"},
-                            {alt, <<>>},
-                            {class, ~"h-8 w-8 rounded-md"},
-                            {width, ~"32"},
-                            {height, ~"32"}
+                    {a,
+                        [
+                            {href, ~"/"},
+                            az_navigate,
+                            az_transition,
+                            {class, ~"flex items-center gap-2.5"}
+                        ],
+                        [
+                            {img, [
+                                {src, ~"/images/arizona_256x256.jpeg"},
+                                {alt, <<>>},
+                                {class, ~"h-8 w-8 rounded-md"},
+                                {width, ~"32"},
+                                {height, ~"32"}
+                            ]},
+                            {span, [{class, ~"font-semibold text-ink"}], [~"Arizona"]}
                         ]},
-                        {span, [{class, ~"font-semibold text-ink"}], [~"Arizona"]}
-                    ]},
                     {'div', [{class, ~"flex items-center gap-6"}], [
                         {'div', [{class, ~"hidden items-center gap-6 md:flex"}], [
-                            {a, [{href, ~"/#example"}, {class, ?NAV_LINK}], [~"Example"]},
-                            {a, [{href, ~"/#this-page"}, {class, ?NAV_LINK}], [~"This page"]},
-                            {a, [{href, ~"/#features"}, {class, ?NAV_LINK}], [~"Features"]},
-                            {a, [{href, ~"/docs/getting-started/"}, {class, ?NAV_LINK}], [~"Docs"]},
+                            {a,
+                                [
+                                    {href, ~"/#example"},
+                                    az_navigate,
+                                    az_transition,
+                                    {class, ?NAV_LINK}
+                                ],
+                                [
+                                    ~"Example"
+                                ]},
+                            {a,
+                                [
+                                    {href, ~"/#this-page"},
+                                    az_navigate,
+                                    az_transition,
+                                    {class, ?NAV_LINK}
+                                ],
+                                [
+                                    ~"This page"
+                                ]},
+                            {a,
+                                [
+                                    {href, ~"/#features"},
+                                    az_navigate,
+                                    az_transition,
+                                    {class, ?NAV_LINK}
+                                ],
+                                [
+                                    ~"Features"
+                                ]},
+                            {a,
+                                [
+                                    {href, ~"/docs/getting-started/"},
+                                    az_navigate,
+                                    az_transition,
+                                    {class, ?NAV_LINK}
+                                ],
+                                [~"Docs"]},
                             {a, [{href, ?GITHUB}, {class, ?NAV_LINK}], [~"GitHub"]}
                         ]},
                         theme_switch()
@@ -58,9 +99,16 @@ footer(_Bindings) ->
                     {p, [], [~"Arizona Framework. Built with Arizona."]},
                     {'div', [{class, ~"flex gap-6"}], [
                         {a, [{href, ?GITHUB}, {class, ?NAV_LINK}], [~"GitHub"]},
-                        {a, [{href, ~"/docs/getting-started/"}, {class, ?NAV_LINK}], [
-                            ~"Documentation"
-                        ]},
+                        {a,
+                            [
+                                {href, ~"/docs/getting-started/"},
+                                az_navigate,
+                                az_transition,
+                                {class, ?NAV_LINK}
+                            ],
+                            [
+                                ~"Documentation"
+                            ]},
                         {a, [{href, ~"https://erlangforums.com"}, {class, ?NAV_LINK}], [
                             ~"Erlang Forums"
                         ]}
