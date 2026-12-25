@@ -21,7 +21,7 @@ build() ->
             {arizona_website_docs_page, #{
                 dir => {priv_dir, arizona_website, ~"pages"},
                 match => ~"**/*.md",
-                load => {arizona_markdown, load}
+                load => fun load/1
             }}
         ],
         #{layouts => [{arizona_website_layout, render}]}
@@ -33,6 +33,10 @@ build() ->
     Client = filename:join(code:priv_dir(arizona), "static/assets/js/arizona-static.min.js"),
     {ok, _Bytes} = file:copy(Client, filename:join(?OUT, "assets/arizona-static.min.js")),
     ok.
+
+%% A link in the text to another page of the site navigates as the header's links do.
+load(File) ->
+    arizona_markdown:load(File, #{link_attrs => [az_navigate, az_transition]}).
 
 %% Every page is the `index.html` of the directory its URL names, but `404.html`, which
 %% has no URL.
