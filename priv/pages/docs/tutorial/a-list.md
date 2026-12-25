@@ -4,8 +4,8 @@ description: Show a to-do list, tick items off and delete them, while the server
 order: 2
 ---
 
-Over this tutorial you build one app, a shared to-do list. This page starts it: a list you can
-tick off and delete from.
+In this tutorial you build a to-do list. This page starts it: a list you can tick off and delete
+from.
 
 It continues from [Getting started](/docs/getting-started/). Use the same project, with its layout
 and config.
@@ -196,9 +196,8 @@ handle_event(~"delete", #{~"id" := Id}, #{items := Items} = Bindings) ->
 ## What you have
 
 A list where each change sends only the difference. To see it, open the **Network** tab of your
-browser's developer tools, pick the `ws` request, and tick an item: the message holds one item's
-change and the new count, not the list.
+browser's developer tools, reload the page, pick the `ws` request, and tick an item: the message
+holds one item's change and the new count, not the list.
 
-Two things are missing. You cannot add an item, and reloading the page brings the first three back,
-because the list lives in the page's own process. The next page adds a form, and a later one gives
-the list a home that every visitor shares.
+Two things are missing: you cannot add an item, and reloading the page brings the first three items
+back, because the list lives in the page's own process.

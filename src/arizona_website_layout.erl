@@ -6,7 +6,7 @@
 
 -define(SITE, ~"https://arizona-framework.org").
 -define(DESCRIPTION,
-    ~"Arizona is a real-time web framework for Erlang/OTP: views render on the server, and only what changed goes over the wire."
+    ~"Arizona is a real-time web framework for Erlang/OTP: views render on the server, and only the parts that changed go over the wire."
 ).
 -define(IMAGE,
     ~"https://github.com/arizona-framework/arizona_website/raw/main/priv/static/images/arizona_512x512.jpeg"

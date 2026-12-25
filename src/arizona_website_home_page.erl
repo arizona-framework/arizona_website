@@ -66,7 +66,7 @@ hero() ->
             [~"Real-time web apps in plain Erlang"]},
         {p, [{class, [?LEAD, ~" max-w-2xl"]}], [
             ~"Write views as Erlang terms. Arizona renders them on the server, keeps each page ",
-            ~"live over a WebSocket, and sends only the values that changed."
+            ~"live over a WebSocket, and sends only the parts that changed."
         ]},
         {'div', [{class, ~"mt-8 flex flex-wrap gap-3"}], [
             {button,
@@ -89,9 +89,9 @@ hero() ->
 example(Counter) ->
     {section, [{id, ~"example"}, {class, [?CONTAINER, ~" scroll-mt-20 py-16"]}], [
         {p, [{class, ?EYEBROW}], [~"Example"]},
-        {h2, [{class, ?TITLE}], [~"A live counter, in full"]},
+        {h2, [{class, ?TITLE}], [~"A live counter"]},
         {p, [{class, [?LEAD, ~" max-w-2xl"]}], [
-            ~"No JavaScript to write. A click is an event on the server, and the reply patches ",
+            ~"The view has no JavaScript. A click is an event on the server, and the reply patches ",
             ~"the one number that changed."
         ]},
         {'div',
@@ -231,11 +231,11 @@ adapters() ->
         {'div', [{class, ~"rounded-2xl border border-line bg-surface p-8 sm:p-10"}], [
             {p, [{class, ?EYEBROW}], [~"Servers"]},
             {h2, [{class, ~"text-2xl font-semibold tracking-tight text-ink"}], [
-                ~"Runs on the server you already have"
+                ~"Runs on Roadrunner, Cowboy or Nova"
             ]},
             {p, [{class, ~"mt-3 max-w-2xl text-muted"}], [
-                ~"The HTTP and WebSocket server is an adapter package, so Arizona fits in beside ",
-                ~"what you run today."
+                ~"The HTTP and WebSocket server is an adapter package, so you choose ",
+                ~"which one runs your pages."
             ]},
             {'div', [{class, ~"mt-8 grid gap-4 md:grid-cols-3"}], [
                 ?each(
@@ -385,17 +385,17 @@ feature_list() ->
         #{
             title => ~"Live by default",
             text =>
-                ~"The first load is plain HTML. After that each page stays live over a WebSocket, and PubSub pushes updates to every connected tab."
+                ~"The first load is plain HTML. After that each page stays live over a WebSocket, and PubSub pushes updates to every page subscribed to them."
         },
         #{
             title => ~"Minimal updates",
             text =>
-                ~"Templates split into static and dynamic parts at compile time. Statics go once; an update sends only the slots whose data changed."
+                ~"Templates split into static and dynamic parts at compile time. The browser keeps the static ones; an update sends only the slots whose data changed."
         },
         #{
             title => ~"Plain Erlang templates",
             text =>
-                ~"Views are {Tag, Attrs, Children} terms the compiler checks. Streams, client-owned state and SPA navigation are built in."
+                ~"Views are {Tag, Attrs, Children} terms, compiled with the module. Streams, client-owned state and SPA navigation are built in."
         },
         #{
             title => ~"BEAM reliability",
@@ -405,7 +405,7 @@ feature_list() ->
         #{
             title => ~"Beyond the browser",
             text =>
-                ~"The same views and diff engine drive native Android and iOS clients, and render to a terminal over a TTY or SSH."
+                ~"The same engine drives native Android and iOS clients, and renders to a terminal over a TTY or SSH, each from templates of its own."
         },
         #{
             title => ~"Static when you want it",
