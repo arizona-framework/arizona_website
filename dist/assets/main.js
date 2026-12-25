@@ -38,6 +38,8 @@ hooks.Tabs = {
     mounted() {
         followChoices(this.el);
         this.el.addEventListener('keydown', (e) => {
+            // With a modifier the keys are the browser's: Alt+Left is Back.
+            if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
             const tabs = [...this.el.querySelectorAll('[role=tab]')];
             const at = tabs.indexOf(e.target);
             const to = {
@@ -77,9 +79,16 @@ function followChoices(el) {
     new MutationObserver(mark).observe(el, { attributeFilter: ['data-tab', 'data-theme'] });
 }
 
+// Each copy button's timer, so a second copy shows "Copied" for its whole time.
+const copied = new Map();
 document.addEventListener('arizona:copied', (e) => {
-    const button = document.getElementById(/** @type {CustomEvent} */ (e).detail.id);
-    setTimeout(() => button?.removeAttribute('data-copied'), 2000);
+    const { id } = /** @type {CustomEvent} */ (e).detail;
+    const button = document.getElementById(id);
+    clearTimeout(copied.get(id));
+    copied.set(
+        id,
+        setTimeout(() => button?.removeAttribute('data-copied'), 2000),
+    );
 });
 
 start();

@@ -79,7 +79,7 @@ render(Bindings) ->
 
 %% Sets the tab in every view: the page's example shows it and this guide marks
 %% it. The page scrolls the example into view only when it is off screen, so the
-%% switch is seen from a floating window too.
+%% switch is seen from a floating window too; `auto` leaves the motion to the stylesheet.
 tab(Tab, Label) ->
     {button,
         [
@@ -88,7 +88,7 @@ tab(Tab, Label) ->
             {class, [~"guide-", Tab, ~" rounded-md px-2 py-1 font-medium text-muted"]},
             {az_click, [
                 arizona_js:set_all(~"tab", Tab),
-                arizona_js:scroll_to(~"#example-tabs", #{block => nearest})
+                arizona_js:scroll_to(~"#example-tabs", #{block => nearest, behavior => auto})
             ]}
         ],
         [Label]}.

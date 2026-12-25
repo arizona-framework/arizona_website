@@ -114,7 +114,7 @@ example(Counter) ->
                         tab(~"static", ~"A static site")
                     ]},
                 panel(~"view", [code(~"code-view", Counter)]),
-                panel(~"config", [code(~"code-config", route_sample())]),
+                panel(~"config", [code(~"code-config", route_sample(~"counter"))]),
                 panel(~"static", [code(~"code-static", static_sample())])
             ]}
     ]}.
@@ -287,7 +287,7 @@ quick_start() ->
                     code(~"code-deps", deps_sample())
                 ]),
                 step(~"2", ~"Route a view in config/sys.config", [
-                    code(~"code-route", route_sample())
+                    code(~"code-route", route_sample(~"my_counter"))
                 ]),
                 step(
                     ~"3",
@@ -334,7 +334,7 @@ code(Id, Source) ->
             [
                 {type, ~"button"},
                 {class,
-                    ~"absolute top-2.5 right-2.5 rounded-md border border-white/10 bg-white/5 px-2 py-1 text-xs text-stone-300 opacity-0 transition-opacity group-hover:opacity-100 focus:opacity-100 data-[copied]:opacity-100 [@media(hover:none)]:opacity-100"},
+                    ~"absolute top-2.5 right-2.5 rounded-md border border-white/10 bg-stone-800 px-2 py-1 text-xs text-stone-300 opacity-0 transition-opacity group-hover:opacity-100 focus:opacity-100 data-[copied]:opacity-100 [@media(hover:none)]:opacity-100"},
                 {az_click, [
                     arizona_js:copy_to_clipboard(<<"#", Id/binary>>),
                     arizona_js:set_attr(<<"#", Id/binary, "-copy">>, ~"data-copied", ~""),
@@ -440,15 +440,17 @@ deps_sample() ->
     ]}.
     """.
 
-route_sample() ->
-    ~"""
+%% `View` is the module of the files the sample is shown with.
+route_sample(View) ->
+    Sample =
+        ~"""
     [{arizona, [
         {server, #{
             adapter => arizona_roadrunner_server,
             transport_opts => [{port, 8080}],
             routes => [
                 %% The page, its WebSocket and the client runtime.
-                {live, ~"/", counter, #{
+                {live, ~"/", VIEW, #{
                     layouts => [{my_layout, render}]
                 }},
                 {ws, ~"/ws", #{}},
@@ -456,7 +458,8 @@ route_sample() ->
             ]
         }}
     ]}].
-    """.
+    """,
+    binary:replace(Sample, ~"VIEW", View).
 
 static_sample() ->
     ~"""
