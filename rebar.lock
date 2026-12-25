@@ -5,7 +5,7 @@
   0},
  {<<"arizona_markdown">>,
   {git,"https://github.com/arizona-framework/arizona_markdown.git",
-       {ref,"93ede8444e68af7dfffea2df676f976a5c0b132b"}},
+       {ref,"dabc4f0f5b41905de0dc97649279f4c94d8acca8"}},
   0},
  {<<"markdownz">>,{pkg,<<"markdownz">>,<<"1.1.0">>},1}]}.
 [
