@@ -2,7 +2,7 @@
 -moduledoc """
 One page of the docs, from a markdown file under `priv/pages/docs`
 (`arizona_website:build/0`). The sidebar lists every page of the collection by the
-`order` in its front matter.
+`order` in its front matter, and the links at the end lead to the ones before and after.
 """.
 -include_lib("arizona/include/arizona_stateful.hrl").
 -include("arizona_website.hrl").
@@ -69,8 +69,18 @@ render(Bindings) ->
                                 ],
                                 [
                                     case ?get(previous) of
-                                        none -> <<>>;
-                                        Previous -> neighbor(~"prev", ~"← Previous", ~"", Previous)
+                                        none ->
+                                            <<>>;
+                                        Previous ->
+                                            neighbor(
+                                                ~"prev",
+                                                [
+                                                    {span, [{'aria-hidden', ~"true"}], [~"← "]},
+                                                    ~"Previous"
+                                                ],
+                                                ~"",
+                                                Previous
+                                            )
                                     end,
                                     case ?get(next) of
                                         none ->
@@ -78,7 +88,10 @@ render(Bindings) ->
                                         Next ->
                                             neighbor(
                                                 ~"next",
-                                                ~"Next →",
+                                                [
+                                                    ~"Next",
+                                                    {span, [{'aria-hidden', ~"true"}], [~" →"]}
+                                                ],
                                                 ~" sm:col-start-2 sm:text-right",
                                                 Next
                                             )
@@ -108,7 +121,7 @@ neighbor(Rel, Label, Side, Page) ->
             ]}
         ],
         [
-            {span, [{class, ~"block text-sm text-muted"}], [Label]},
+            {span, [{class, ~"block text-sm text-muted"}], Label},
             {span, [{class, ~"mt-1 block font-medium text-accent"}], [maps:get(title, Page)]}
         ]}.
 
