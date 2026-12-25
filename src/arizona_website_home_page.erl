@@ -375,7 +375,8 @@ showcase_list() ->
             code => ~"arizona_js:copy_to_clipboard(~\"#code-view\")"
         },
         #{
-            what => ~"The guide floats in its own window, and still drives the page",
+            what =>
+                ~"Where the browser allows it, the guide floats in its own window and drives the page",
             code => ~"arizona_js:request_pip(~\"guide\")"
         }
     ].

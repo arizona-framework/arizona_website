@@ -4,8 +4,7 @@ description: Show a to-do list, tick items off and delete them, while the server
 order: 2
 ---
 
-In this tutorial you build a to-do list. This page starts it: a list you can tick off and delete
-from.
+In this tutorial you build a to-do list that you can tick off and delete from.
 
 It continues from [Getting started](/docs/getting-started/). Use the same project, with its layout
 and config.

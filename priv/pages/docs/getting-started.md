@@ -156,8 +156,8 @@ Open <http://localhost:8080> and click the buttons.
 3. A click sent `inc`. `handle_event/3` returned a new `count`, and Arizona re-rendered only the
    parts of the template that read it: the text inside the `span`.
 
-The only JavaScript is the two lines in the layout. Each open tab has its own process, so each has its
-own count.
+The only JavaScript is the two lines in the layout. Each open tab has its own process, so each has
+its own count.
 
 ## Where to go next
 
