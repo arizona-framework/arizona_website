@@ -51,7 +51,7 @@ Then list both in `src/my_app.app.src`, the server first:
 
 ## Write the view
 
-A view is a module with three functions. Create `src/my_counter.erl`:
+A view is a module, here with three functions. Create `src/my_counter.erl`:
 
 ```erlang
 %% src/my_counter.erl
@@ -156,12 +156,12 @@ Open <http://localhost:8080> and click the buttons.
 3. A click sent `inc`. `handle_event/3` returned a new `count`, and Arizona re-rendered only the
    parts of the template that read it: the text inside the `span`.
 
-You wrote no JavaScript and no diffing code. Each open tab has its own process, so each has its
-own count.
+The only JavaScript is the two lines in the layout. Each open tab has its own process, so each has
+its own count.
 
 ## Where to go next
 
-- The [module documentation](https://hexdocs.pm/arizona) covers every function and callback.
+- The [module documentation](https://hexdocs.pm/arizona) describes the functions and callbacks.
 - The [architecture guide](https://hexdocs.pm/arizona/architecture.html) explains templates,
   diffing and navigation in depth.
 - Questions are welcome on the [Erlang Forums](https://erlangforums.com).

@@ -93,7 +93,7 @@ priv/static/                        # assets, images and icons, copied into dist
 
 Copyright (c) 2025 [William Fank Thomé](https://github.com/williamthome)
 
-Arizona is 100% open-source and community-driven. All components are
-available under the Apache 2 License on [GitHub](https://github.com/arizona-framework/arizona).
+Arizona is open source, available under the Apache 2 License on
+[GitHub](https://github.com/arizona-framework/arizona).
 
 See [LICENSE.md](LICENSE.md) for more information.

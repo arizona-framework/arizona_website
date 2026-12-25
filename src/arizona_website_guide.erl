@@ -30,7 +30,7 @@ render(Bindings) ->
                 {p, [{class, ~"text-xs font-semibold uppercase tracking-wider text-muted"}], [
                     ~"Example guide"
                 ]},
-                {p, [{class, ~"mt-1 text-sm text-muted"}], [
+                {p, [{az_hook, ~"NeedsPip"}, {class, ~"mt-1 text-sm text-muted"}], [
                     ~"Pop it out: it follows the page, and drives it."
                 ]},
                 {'div',
