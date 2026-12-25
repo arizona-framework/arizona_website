@@ -1,7 +1,7 @@
 {"1.2.0",
 [{<<"arizona">>,
   {git,"https://github.com/arizona-framework/arizona.git",
-       {ref,"503633c6a91e3fe3ea10782875387cd911fd14d1"}},
+       {ref,"fb78655da5f9d9861298674868afd8d2f2879f0c"}},
   0},
  {<<"arizona_markdown">>,
   {git,"https://github.com/arizona-framework/arizona_markdown.git",

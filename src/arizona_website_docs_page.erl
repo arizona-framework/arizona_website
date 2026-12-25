@@ -33,6 +33,7 @@ render(Bindings) ->
                 %% Rendered once, at build time: no diff markers in the output.
                 'az-nodiff',
                 {id, ?get(id)},
+                {az_hook, ~"Page"},
                 {'data-theme', ?local(~"theme", ~"system")},
                 {class, ~"min-h-screen font-sans antialiased"}
             ],
@@ -76,6 +77,8 @@ sidebar(Pages, Current) ->
                         {a,
                             [
                                 {href, Path},
+                                az_navigate,
+                                az_transition,
                                 {'aria-current',
                                     case Path of
                                         Current -> ~"page";
