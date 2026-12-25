@@ -14,6 +14,8 @@ One page of the docs, from a markdown file under `priv/pages/docs`
 mount(#{
     title := Title, description := Description, content := Content, path := Path, pages := Pages
 }) ->
+    Sorted = lists:sort(fun(#{order := A}, #{order := B}) -> A =< B end, Pages),
+    {Before, [_This | After]} = lists:splitwith(fun(#{path := P}) -> P =/= Path end, Sorted),
     {
         #{
             id => ~"page",
@@ -21,7 +23,9 @@ mount(#{
             description => Description,
             content => Content,
             path => Path,
-            pages => lists:sort(fun(#{order := A}, #{order := B}) -> A =< B end, Pages)
+            pages => Sorted,
+            previous => first(lists:reverse(Before)),
+            next => first(After)
         },
         #{}
     }.
@@ -56,7 +60,30 @@ render(Bindings) ->
                             {p, [{class, ?LEAD}], [
                                 ?get(description)
                             ]},
-                            {article, [{class, ~"prose mt-10"}], [?get(content)]}
+                            {article, [{class, ~"prose mt-10"}], [?get(content)]},
+                            {nav,
+                                [
+                                    {'aria-label', ~"Previous and next page"},
+                                    {class,
+                                        ~"mt-16 grid gap-4 border-t border-line pt-8 sm:grid-cols-2"}
+                                ],
+                                [
+                                    case ?get(previous) of
+                                        none -> <<>>;
+                                        Previous -> neighbor(~"prev", ~"← Previous", ~"", Previous)
+                                    end,
+                                    case ?get(next) of
+                                        none ->
+                                            <<>>;
+                                        Next ->
+                                            neighbor(
+                                                ~"next",
+                                                ~"Next →",
+                                                ~" sm:col-start-2 sm:text-right",
+                                                Next
+                                            )
+                                    end
+                                ]}
                         ]}
                     ]},
                 ?stateless(arizona_website_chrome, footer, #{})
@@ -66,6 +93,24 @@ render(Bindings) ->
 %% --------------------------------------------------------------------
 %% Sections
 %% --------------------------------------------------------------------
+
+%% The page before or after this one, in the sidebar's order.
+neighbor(Rel, Label, Side, Page) ->
+    {a,
+        [
+            {href, maps:get(path, Page)},
+            {rel, Rel},
+            az_navigate,
+            az_transition,
+            {class, [
+                ~"block rounded-xl border border-line bg-surface px-5 py-4 transition-colors hover:border-accent",
+                Side
+            ]}
+        ],
+        [
+            {span, [{class, ~"block text-sm text-muted"}], [Label]},
+            {span, [{class, ~"mt-1 block font-medium text-accent"}], [maps:get(title, Page)]}
+        ]}.
 
 sidebar(Pages, Current) ->
     {nav, [{'aria-label', ~"Docs"}, {class, ~"text-sm md:sticky md:top-28 md:self-start"}], [
@@ -101,3 +146,10 @@ sidebar(Pages, Current) ->
             ],
             [~"Modules on HexDocs"]}
     ]}.
+
+%% --------------------------------------------------------------------
+%% Internal functions
+%% --------------------------------------------------------------------
+
+first([Page | _]) -> Page;
+first([]) -> none.
