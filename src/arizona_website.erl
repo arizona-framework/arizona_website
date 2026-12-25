@@ -17,6 +17,7 @@ build() ->
         ?OUT,
         [
             {arizona_website_home_page, ~"index.html"},
+            {arizona_website_not_found_page, ~"404.html"},
             {arizona_website_docs_page, #{
                 dir => {priv_dir, arizona_website, ~"pages"},
                 match => ~"**/*.md",
@@ -33,7 +34,8 @@ build() ->
     {ok, _Bytes} = file:copy(Client, filename:join(?OUT, "assets/arizona-static.min.js")),
     ok.
 
-%% Every page is the `index.html` of the directory its URL names.
+%% Every page is the `index.html` of the directory its URL names, but `404.html`, which
+%% has no URL.
 sitemap(Written) ->
     [
         ~"""
@@ -43,7 +45,7 @@ sitemap(Written) ->
         """,
         [
             [~"  <url><loc>https://arizona-framework.org/", url_path(File), ~"</loc></url>\n"]
-         || File <- Written
+         || File <- Written, filename:basename(File) =:= ~"index.html"
         ],
         ~"</urlset>\n"
     ].

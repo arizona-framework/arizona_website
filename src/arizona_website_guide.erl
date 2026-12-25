@@ -21,6 +21,7 @@ render(Bindings) ->
         {'div',
             [
                 {id, ?get(id)},
+                {az_hook, ~"Choices"},
                 {'data-theme', ?local(~"theme", ~"system")},
                 {'data-tab', ?local(~"tab", ~"view")},
                 {class, ~"guide rounded-xl border border-line bg-surface p-5 font-sans"}
@@ -83,6 +84,7 @@ tab(Tab, Label) ->
     {button,
         [
             {type, ~"button"},
+            {'data-choice', Tab},
             {class, [~"guide-", Tab, ~" rounded-md px-2 py-1 font-medium text-muted"]},
             {az_click, [
                 arizona_js:set_all(~"tab", Tab),
@@ -95,6 +97,7 @@ theme(Theme, Label) ->
     {button,
         [
             {type, ~"button"},
+            {'data-theme-choice', Theme},
             {class, [~"theme-", Theme, ~" rounded-md px-2 py-1 font-medium"]},
             {az_click, [
                 arizona_js:set_all(~"theme", Theme),

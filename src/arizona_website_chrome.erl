@@ -1,12 +1,12 @@
 -module(arizona_website_chrome).
 -moduledoc "The header and footer every page of the site shares.".
 -include_lib("arizona/include/arizona_stateless.hrl").
+-include("arizona_website.hrl").
 
 -export([header/1]).
 -export([footer/1]).
 
 -define(GITHUB, ~"https://github.com/arizona-framework/arizona").
--define(CONTAINER, ~"mx-auto max-w-5xl px-6").
 -define(NAV_LINK, ~"text-sm text-muted transition-colors hover:text-ink").
 
 -spec header(az:bindings()) -> az:template().
@@ -18,69 +18,84 @@ header(_Bindings) ->
                 {class, ~"sticky top-0 z-10 border-b border-line bg-canvas/85 backdrop-blur"}
             ],
             [
-                {nav, [{class, [?CONTAINER, ~" flex h-16 items-center justify-between gap-6"]}], [
-                    {a,
-                        [
-                            {href, ~"/"},
-                            az_navigate,
-                            az_transition,
-                            {class, ~"flex items-center gap-2.5"}
-                        ],
-                        [
-                            {img, [
-                                {src, ~"/images/arizona_256x256.jpeg"},
-                                {alt, <<>>},
-                                {class, ~"h-8 w-8 rounded-md"},
-                                {width, ~"32"},
-                                {height, ~"32"}
+                {nav,
+                    [
+                        {class, [
+                            ?CONTAINER, ~" flex h-16 items-center justify-between gap-3 md:gap-6"
+                        ]}
+                    ],
+                    [
+                        {a,
+                            [
+                                {href, ~"/"},
+                                az_navigate,
+                                az_transition,
+                                {class, ~"flex shrink-0 items-center gap-2.5"}
+                            ],
+                            [
+                                {img, [
+                                    {src, ~"/images/arizona_256x256.jpeg"},
+                                    {alt, <<>>},
+                                    {class, ~"h-8 w-8 rounded-md"},
+                                    {width, ~"32"},
+                                    {height, ~"32"}
+                                ]},
+                                {span, [{class, ~"font-semibold text-ink max-[22rem]:sr-only"}], [
+                                    ~"Arizona"
+                                ]}
                             ]},
-                            {span, [{class, ~"font-semibold text-ink"}], [~"Arizona"]}
-                        ]},
-                    {'div', [{class, ~"flex items-center gap-6"}], [
-                        {'div', [{class, ~"hidden items-center gap-6 md:flex"}], [
-                            {a,
+                        {'div', [{class, ~"flex items-center gap-3 md:gap-6"}], [
+                            %% On a small screen only the docs link stays.
+                            {'div',
                                 [
-                                    {href, ~"/#example"},
-                                    az_navigate,
-                                    az_transition,
-                                    {class, ?NAV_LINK}
+                                    {class,
+                                        ~"flex items-center gap-6 *:hidden md:*:inline *:data-[small]:inline"}
                                 ],
                                 [
-                                    ~"Example"
+                                    {a,
+                                        [
+                                            {href, ~"/#example"},
+                                            az_navigate,
+                                            az_transition,
+                                            {class, ?NAV_LINK}
+                                        ],
+                                        [
+                                            ~"Example"
+                                        ]},
+                                    {a,
+                                        [
+                                            {href, ~"/#this-page"},
+                                            az_navigate,
+                                            az_transition,
+                                            {class, ?NAV_LINK}
+                                        ],
+                                        [
+                                            ~"This page"
+                                        ]},
+                                    {a,
+                                        [
+                                            {href, ~"/#features"},
+                                            az_navigate,
+                                            az_transition,
+                                            {class, ?NAV_LINK}
+                                        ],
+                                        [
+                                            ~"Features"
+                                        ]},
+                                    {a,
+                                        [
+                                            {href, ?DOCS},
+                                            az_navigate,
+                                            az_transition,
+                                            'data-small',
+                                            {class, ?NAV_LINK}
+                                        ],
+                                        [~"Docs"]},
+                                    {a, [{href, ?GITHUB}, {class, ?NAV_LINK}], [~"GitHub"]}
                                 ]},
-                            {a,
-                                [
-                                    {href, ~"/#this-page"},
-                                    az_navigate,
-                                    az_transition,
-                                    {class, ?NAV_LINK}
-                                ],
-                                [
-                                    ~"This page"
-                                ]},
-                            {a,
-                                [
-                                    {href, ~"/#features"},
-                                    az_navigate,
-                                    az_transition,
-                                    {class, ?NAV_LINK}
-                                ],
-                                [
-                                    ~"Features"
-                                ]},
-                            {a,
-                                [
-                                    {href, ~"/docs/getting-started/"},
-                                    az_navigate,
-                                    az_transition,
-                                    {class, ?NAV_LINK}
-                                ],
-                                [~"Docs"]},
-                            {a, [{href, ?GITHUB}, {class, ?NAV_LINK}], [~"GitHub"]}
-                        ]},
-                        theme_switch()
+                            theme_switch()
+                        ]}
                     ]}
-                ]}
             ]}
     ).
 
@@ -101,7 +116,7 @@ footer(_Bindings) ->
                         {a, [{href, ?GITHUB}, {class, ?NAV_LINK}], [~"GitHub"]},
                         {a,
                             [
-                                {href, ~"/docs/getting-started/"},
+                                {href, ?DOCS},
                                 az_navigate,
                                 az_transition,
                                 {class, ?NAV_LINK}
@@ -138,6 +153,7 @@ theme_button(Theme, Label) ->
     {button,
         [
             {type, ~"button"},
+            {'data-theme-choice', Theme},
             {class, [~"theme-", Theme, ~" rounded-md px-2.5 py-1 font-medium transition-colors"]},
             %% Every view holding a `theme` slot follows (the example guide has its
             %% own); the page script remembers the choice.

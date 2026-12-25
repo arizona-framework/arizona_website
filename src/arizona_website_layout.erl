@@ -4,6 +4,7 @@
 
 -export([render/1]).
 
+-define(SITE, ~"https://arizona-framework.org").
 -define(DESCRIPTION,
     ~"Arizona is a real-time web framework for Erlang/OTP: views render on the server, and only what changed goes over the wire."
 ).
@@ -15,7 +16,7 @@
 render(Bindings) ->
     ?html([
         ~"<!DOCTYPE html>",
-        {html, [{class, ~"scroll-smooth"}, {lang, ~"en"}], [
+        {html, [{class, ~"motion-safe:scroll-smooth"}, {lang, ~"en"}], [
             {head, [], [
                 {meta, [{charset, ~"UTF-8"}]},
                 {meta, [{name, ~"viewport"}, {content, ~"width=device-width, initial-scale=1.0"}]},
@@ -40,12 +41,20 @@ render(Bindings) ->
                     {href, ~"/apple-touch-icon.png"}
                 ]},
                 {meta, [{name, ~"apple-mobile-web-app-title"}, {content, ~"Arizona"}]},
+                %% The site answers on Netlify's own domain too. The page for a missing URL
+                %% has no address of its own.
+                case ?get(missing, false) of
+                    true ->
+                        {meta, [{name, ~"robots"}, {content, ~"noindex"}]};
+                    false ->
+                        {link, [{rel, ~"canonical"}, {href, [?SITE, ?get(path, ~"/")]}]}
+                end,
                 {link, [{rel, ~"manifest"}, {href, ~"/site.webmanifest"}]},
                 {meta, [{name, ~"theme-color"}, {content, ~"#b8460e"}]},
                 {meta, [{property, ~"og:type"}, {content, ~"website"}]},
                 {meta, [
                     {property, ~"og:url"},
-                    {content, [~"https://arizona-framework.org", ?get(path, ~"/")]}
+                    {content, [?SITE, ?get(path, ~"/")]}
                 ]},
                 {meta, [{property, ~"og:title"}, {content, title(Bindings)}]},
                 {meta, [{property, ~"og:description"}, {content, ?get(description, ?DESCRIPTION)}]},

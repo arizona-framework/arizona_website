@@ -18,7 +18,8 @@ dependency). `priv/static/assets/main.js` starts it.
 
 ## Development
 
-Requires Erlang/OTP 29+, rebar3 and Node.js (for the Tailwind CSS build).
+Requires Erlang/OTP 29+, rebar3, Node.js (for the Tailwind CSS build) and Python 3 (for
+`make preview`).
 
 ```bash
 make dist      # build the CSS and the page into dist/
@@ -48,10 +49,12 @@ order: 1
 
 ```
 src/
+├── arizona_website.hrl             # what more than one page writes
 ├── arizona_website.erl             # build/0: generates dist/
 ├── arizona_website_chrome.erl      # the header and footer every page shares
 ├── arizona_website_home_page.erl   # the home page
 ├── arizona_website_docs_page.erl   # a docs page, from a markdown file
+├── arizona_website_not_found_page.erl  # 404.html
 ├── arizona_website_guide.erl       # the example guide (popped out with PiP)
 └── arizona_website_layout.erl      # the HTML shell
 examples/

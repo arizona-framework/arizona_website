@@ -5,6 +5,7 @@ One page of the docs, from a markdown file under `priv/pages/docs`
 `order` in its front matter.
 """.
 -include_lib("arizona/include/arizona_stateful.hrl").
+-include("arizona_website.hrl").
 
 -export([mount/1]).
 -export([render/1]).
@@ -49,11 +50,10 @@ render(Bindings) ->
                         {main, [], [
                             {h1,
                                 [
-                                    {class,
-                                        ~"text-3xl font-semibold tracking-tight text-ink sm:text-4xl"}
+                                    {class, ?TITLE}
                                 ],
                                 [?get(title)]},
-                            {p, [{class, ~"mt-4 text-lg leading-relaxed text-muted"}], [
+                            {p, [{class, ?LEAD}], [
                                 ?get(description)
                             ]},
                             {article, [{class, ~"prose mt-10"}], [?get(content)]}
