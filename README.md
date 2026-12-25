@@ -42,8 +42,8 @@ order: 1
 ---
 ```
 
-`order` is the page's place in the sidebar. The page and the sitemap pick up a new file on the next
-`make dist`.
+`order` is the page's place in the sidebar and in the links to the previous and next page. The page
+and the sitemap pick up a new file on the next `make dist`.
 
 ## Colors
 
