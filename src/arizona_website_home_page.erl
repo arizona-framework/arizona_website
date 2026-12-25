@@ -97,7 +97,8 @@ example(Counter) ->
         {'div',
             [
                 {id, ~"example-tabs"},
-                {class, ~"tabs mt-10 overflow-hidden rounded-xl border border-line bg-surface"},
+                {class,
+                    ~"tabs mt-10 scroll-mt-20 overflow-hidden rounded-xl border border-line bg-surface"},
                 {'data-tab', ?local(~"tab", ~"view")},
                 {az_hook, ~"Tabs"}
             ],

@@ -1,4 +1,5 @@
-@import "tailwindcss";
+/* Only src/ is scanned: classes in the committed dist/ would keep themselves alive. */
+@import "tailwindcss" source(none);
 @import "./prism.css";
 
 @source "../../src/**/*.erl";
