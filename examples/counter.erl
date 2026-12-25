@@ -3,7 +3,7 @@
 -export([mount/1, render/1, handle_event/3]).
 
 mount(_Bindings) ->
-    {#{id => ~"counter", count => 0}, #{}}.
+    {#{id => ~"counter", title => ~"Counter", count => 0}, #{}}.
 
 render(Bindings) ->
     ?html(

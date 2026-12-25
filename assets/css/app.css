@@ -1,7 +1,8 @@
-@import "tailwindcss";
+/* Only src/ is scanned: classes in the committed dist/ would keep themselves alive. */
+@import "tailwindcss" source(none);
 @import "./prism.css";
 
-@source "../../src/**/*.erl";
+@source "../../src/**/*.{erl,hrl}";
 
 /* The palette is a set of tokens on each element carrying `data-theme`: the
    page, and the guide, which a Picture-in-Picture window takes out of the
@@ -67,13 +68,18 @@
   }
 }
 
-body {
-  background-color: #faf7f2;
+/* What shows around the page (overscroll, the scrollbars) follows its theme. */
+:root {
+  color-scheme: light dark;
 }
-@media (prefers-color-scheme: dark) {
-  body {
-    background-color: #141210;
-  }
+:root:has(> body > [data-theme="light"]) {
+  color-scheme: light;
+}
+:root:has(> body > [data-theme="dark"]) {
+  color-scheme: dark;
+}
+body {
+  background-color: light-dark(#faf7f2, #141210);
 }
 
 /* Going to another page of the site: what surrounds the content switches at once, and

@@ -61,6 +61,8 @@ Now route it. In `config/sys.config`, point `/` at the new page:
 
 Restart `rebar3 shell` and open <http://localhost:8080>. You should see the three items.
 
+Restart the shell after each of the next steps too, so it runs the new code.
+
 ## Tick an item
 
 Give each item a checkbox that sends an event, and strike through the text of a finished one.
