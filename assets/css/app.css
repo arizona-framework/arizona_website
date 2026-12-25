@@ -2,7 +2,7 @@
 @import "tailwindcss" source(none);
 @import "./prism.css";
 
-@source "../../src/**/*.erl";
+@source "../../src/**/*.{erl,hrl}";
 
 /* The palette is a set of tokens on each element carrying `data-theme`: the
    page, and the guide, which a Picture-in-Picture window takes out of the
