@@ -89,6 +89,10 @@ priv/pages/                         # the docs, in markdown
 priv/static/                        # assets, images and icons, copied into dist/
 ```
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## License
 
 Copyright (c) 2025 [William Fank Thomé](https://github.com/williamthome)
