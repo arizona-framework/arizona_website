@@ -1,0 +1,49 @@
+---
+# Website CI: the site builds, and its Erlang is formatted. Netlify deploys the
+# committed `dist/`, so nothing built here is published. Nor is it compared
+# with the committed one, so a forgotten rebuild is not noticed.
+name: CI
+
+"on":
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - "**"
+  workflow_dispatch: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build
+
+    runs-on: ubuntu-26.04
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1.24
+        with:
+          version-type: strict
+          version-file: .tool-versions
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .tool-versions
+          cache: npm
+
+      - name: Check formatting
+        run: rebar3 fmt --check
+
+      - name: Build the site
+        run: make dist
+
+      - name: Check that the pages were built
+        run: test -s dist/index.html && test -s dist/404.html && test -s dist/docs/getting-started/index.html
