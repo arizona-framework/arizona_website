@@ -7,7 +7,7 @@ order: 1
 In this guide you build one page: a counter that lives on the server. Clicking a button sends an
 event over a WebSocket, and only the number that changed comes back.
 
-You need [Erlang/OTP](https://www.erlang.org/downloads) 29 or newer and
+You need [Erlang/OTP](https://www.erlang.org/downloads) 28 or newer and
 [rebar3](https://rebar3.org).
 
 ## Create the project
@@ -24,8 +24,8 @@ Add Arizona and a server to `rebar.config`, and tell the shell which config to l
 {erl_opts, [debug_info]}.
 
 {deps, [
-    arizona,
-    arizona_roadrunner
+    {arizona, "0.5.0"},
+    {arizona_roadrunner, "0.4.0"}
 ]}.
 
 {shell, [
