@@ -24,8 +24,8 @@ Add Arizona and a server to `rebar.config`, and tell the shell which config to l
 {erl_opts, [debug_info]}.
 
 {deps, [
-    {arizona, "0.5.0"},
-    {arizona_roadrunner, "0.4.0"}
+    arizona,
+    arizona_roadrunner
 ]}.
 
 {shell, [
