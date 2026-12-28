@@ -437,8 +437,8 @@ adapter_list() ->
 deps_sample() ->
     ~"""
     {deps, [
-        {arizona, "0.5.0"},
-        {arizona_roadrunner, "0.4.0"}
+        arizona,
+        arizona_roadrunner
     ]}.
     """.
 
