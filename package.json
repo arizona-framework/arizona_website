@@ -5,7 +5,7 @@
     "build-css": "npx tailwindcss -i ./assets/css/app.css -o ./priv/static/assets/app.css --minify"
   },
   "devDependencies": {
-    "@tailwindcss/cli": "^4.1.13",
-    "tailwindcss": "^4.1.13"
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5"
   }
 }
